@@ -1,0 +1,52 @@
+# Research directions on the home page. Keep these broad: individual grants and
+# news live on the MCF2 Lab website, which each card links to.
+directions:
+  - title: "Turbulent mixing and particle precipitation"
+    image: /assets/media/research/nsf-cijr-render.jpg
+    alt: "Streamlines inside a confined impinging-jet reactor, two opposed jets meeting in the chamber"
+    text: >-
+      How fast reactants mix at the molecular scale decides which particle sizes form in
+      a reactor. I develop transported-PDF and population balance models, solved with
+      quadrature-based moment methods, for the impinging-jet and vortex reactors used in
+      flash nanoprecipitation.
+    support: "NSF"
+    url: "https://mcf2-lab.github.io/research/#nsf"
+
+  - title: "Acoustofluidics and resonant acoustic mixing"
+    image: /assets/media/research/acs-acoustophoresis.jpg
+    alt: "Acoustic streaming rolls with small particles trapped in them and larger particles crossing the channel"
+    text: >-
+      Sound can move, band and aggregate droplets and particles without contact, and
+      vibration can mix viscous pastes without blades. I model the acoustic forces,
+      streaming and energy budget behind both.
+    support: "ACS PRF · ARO"
+    url: "https://mcf2-lab.github.io/research/#acs-prf"
+
+  - title: "Ultrafine particles and air quality"
+    image: /assets/media/research/transport-truck-plume.jpg
+    alt: "Heavy-duty truck with a brake-wear particle plume colored by particle age"
+    text: >-
+      As trucks go electric, brake wear becomes a larger share of roadside particulate
+      matter. I couple aerosol population balances to vehicle-wake simulations to predict
+      what reaches the breathing zone along freight corridors.
+    support: "CSU TRANSPORT"
+    url: "https://mcf2-lab.github.io/research/#transport"
+
+  - title: "Plume–surface interaction and propulsion"
+    image: /assets/media/research/nasa-mplan-ejecta.png
+    alt: "Mach number of a rocket plume impinging on the ground, and the density of ejected grains near the surface"
+    contain: true
+    text: >-
+      Landing plumes throw lunar regolith that hides the surface and endangers hardware.
+      I track ejecta through plume gas fields to infer its sources from local sensors,
+      and build open tools for rocket-nozzle CFD.
+    support: "NASA"
+    url: "https://mcf2-lab.github.io/research/#nasa-mplan"
+
+# h: display height in px, tuned so round seals and wide wordmarks look balanced.
+funders:
+  - { name: "National Science Foundation", logo: /assets/media/funders/nsf.png, h: 54 }
+  - { name: "NASA", logo: /assets/media/funders/nasa.png, h: 50 }
+  - { name: "U.S. Army Research Office", logo: /assets/media/funders/army.png, h: 30 }
+  - { name: "ACS Petroleum Research Fund", logo: /assets/media/funders/acs.png, h: 32 }
+  - { name: "California State University", logo: /assets/media/funders/csu.png, h: 34 }

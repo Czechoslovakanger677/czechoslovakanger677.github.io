@@ -1,0 +1,68 @@
+# Selected publications and software on the home page.
+# The full, maintained list lives on the MCF2 Lab Publications page.
+# "E. Madadi-Kandjani" is bolded automatically in author lists.
+
+publications:
+  - authors: "P. D. Silverstein, E. Madadi-Kandjani, J. Kalman"
+    title: "Particle dynamics in Faraday wave-driven flow"
+    venue: "Physics of Fluids"
+    details: "38(7), 073349"
+    year: 2026
+    doi: "10.1063/5.0328969"
+  - authors: "P. D. Silverstein, E. Madadi-Kandjani, J. Kalman"
+    title: "Energy distribution during resonant acoustic mixing"
+    venue: "ACS Omega"
+    details: "10(37), 42323–42334"
+    year: 2025
+    doi: "10.1021/acsomega.5c02785"
+  - authors: "E. Madadi-Kandjani, A. Passalacqua, R. O. Fox"
+    title: "Investigation of the mixing inside the confined impinging jet mixer using the Fokker–Planck mixing model"
+    venue: "Chemical Engineering Science"
+    details: "273, 118634"
+    year: 2023
+    doi: "10.1016/j.ces.2023.118634"
+  - authors: "A. Gonzalez, J. Kalman, E. Madadi-Kandjani"
+    title: "Computational study on the flame and extinction behavior of a high enthalpy air slab"
+    venue: "Physics of Fluids"
+    details: "34(6), 067121"
+    year: 2022
+    doi: "10.1063/5.0094404"
+  - authors: "E. Madadi-Kandjani, R. O. Fox, A. Passalacqua"
+    title: "Application of the Fokker–Planck molecular mixing model to turbulent scalar mixing using moment methods"
+    venue: "Physics of Fluids"
+    details: "29, 065109"
+    year: 2017
+    doi: "10.1063/1.4989421"
+  - authors: "E. Madadi-Kandjani, A. Passalacqua"
+    title: "An extended quadrature-based moment method with log-normal kernel density functions"
+    venue: "Chemical Engineering Science"
+    details: "131, 323–339"
+    year: 2015
+    doi: "10.1016/j.ces.2015.04.005"
+
+software:
+  - name: "Mirab"
+    text: >-
+      A free desktop application for water distribution and stormwater modeling. It puts
+      EPANET, EPANET-MSX, SWMM and the SWMM5+ solver behind one interface, with
+      calibration, scenarios, GIS exchange, a command-line interface and a Python package.
+    links:
+      - { label: "GitHub", url: "https://github.com/ehsanMa86/Mirab" }
+      - { label: "Documentation", url: "https://ehsanma86.github.io/Mirab/" }
+      - { label: "Zenodo", url: "https://doi.org/10.5281/zenodo.23679047" }
+  - name: "ceaToFoam"
+    text: >-
+      Turns NASA CEA chamber thermochemistry into a consistent, ready-to-run OpenFOAM case
+      for liquid-rocket thrust chambers and nozzles. Developed with Luke Cerda as his
+      honors thesis.
+    links:
+      - { label: "GitHub", url: "https://github.com/MCF2-Lab/ceaToFoam" }
+      - { label: "Zenodo", url: "https://doi.org/10.5281/zenodo.24263668" }
+  - name: "SWMM5+ engine"
+    text: >-
+      A conservative finite-volume engine for EPA's Storm Water Management Model, in
+      Fortran. I wrote its first version with Ben R. Hodges as a postdoctoral fellow at
+      UT Austin; it was later released as SWMM5+.
+    links:
+      - { label: "SWMMengine v1.0", url: "https://doi.org/10.5281/zenodo.3903439" }
+      - { label: "Paper", url: "https://doi.org/10.1061/JOEEDU.EEENG-7680" }

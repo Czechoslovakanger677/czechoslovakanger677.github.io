@@ -1,0 +1,229 @@
+---
+layout: default
+---
+{%- assign L = site.links -%}
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="#top" aria-label="{{ site.title }}, back to top">
+      <span class="brand__mark" aria-hidden="true">EM</span>
+      <span class="brand__name">{{ site.title }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      {% include icon.html name="menu" size=24 class="nav-toggle__open" %}{% include icon.html name="close" size=24 class="nav-toggle__close" %}
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top">
+  <canvas class="hero__flow" data-flow aria-hidden="true"></canvas>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <figure class="hero__portrait">
+      <img src="{{ site.photo | relative_url }}" alt="Portrait of Ehsan Madadi" width="432" height="457" fetchpriority="high">
+    </figure>
+    <div class="hero__text">
+    <p class="eyebrow eyebrow--light"><span class="hide-sm">Mechanical and Aerospace Engineering · </span>{{ site.affiliation }}</p>
+    <h1>Ehsan Madadi<span class="hero__suffix">, Ph.D.</span></h1>
+    <p class="hero__lead">I build computational models for how particles, droplets and chemical species mix, react and grow inside turbulent flows, and I test them against experiments. The applications range from pharmaceutical reactors and roadside air quality to lunar landing plumes.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ site.lab.url }}">Visit the {{ site.lab.name }} {% include icon.html name="arrow" size=18 %}</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+      {%- if L.cv != "" %}<a class="btn btn--ghost" href="{{ L.cv | relative_url }}">{% include icon.html name="doc" size=18 %} CV</a>{% endif %}
+    </div>
+    <ul class="profiles profiles--light" aria-label="Profiles">
+      {%- if L.google_scholar != "" %}<li><a href="{{ L.google_scholar }}" rel="me noopener" target="_blank">{% include icon.html name="cap" size=18 %} Google Scholar</a></li>{% endif %}
+      {%- if L.orcid != "" %}<li><a href="{{ L.orcid }}" rel="me noopener" target="_blank">{% include icon.html name="id" size=18 %} ORCID</a></li>{% endif %}
+      {%- if L.github != "" %}<li><a href="{{ L.github }}" rel="me noopener" target="_blank">{% include icon.html name="github" size=18 %} GitHub</a></li>{% endif %}
+      {%- if L.linkedin != "" %}<li><a href="{{ L.linkedin }}" rel="me noopener" target="_blank">{% include icon.html name="linkedin" size=18 %} LinkedIn</a></li>{% endif %}
+      {%- if L.x != "" %}<li><a href="{{ L.x }}" rel="me noopener" target="_blank">{% include icon.html name="x" size=18 %} X</a></li>{% endif %}
+    </ul>
+    </div>
+  </div>
+  <button class="flow-toggle" type="button" data-flow-toggle aria-pressed="false">{% include icon.html name="pause" size=14 class="flow-toggle__pause" %}{% include icon.html name="play" size=14 class="flow-toggle__play" %}<span>Pause animation</span></button>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="container about">
+    <div class="about__text">
+      <p class="eyebrow">About</p>
+      <h2 id="about-h">Biography</h2>
+      <p>I am an Assistant Professor of Mechanical and Aerospace Engineering at California State University, Long Beach. In 2020 I founded the Multiphase and Complex Fluids Flow (<a href="{{ site.lab.url }}">MCF2</a>) Lab, which develops, implements and validates models for polydisperse multiphase flows, turbulent mixing and reacting flows.</p>
+      <p>I received my Ph.D. in Mechanical Engineering, with a minor in Applied Scientific Computing, from Iowa State University in 2017, where I worked on quadrature-based moment methods. As a postdoctoral fellow at The University of Texas at Austin, I worked with Ben R. Hodges on a conservative finite-volume engine for EPA's Storm Water Management Model, later released as SWMM5+, and with Mukul Sharma on choke management to stabilize well production.</p>
+      <p>My research is supported by the National Science Foundation, NASA, the Army Research Office, the ACS Petroleum Research Fund and the California State University. Through an international collaboration, visiting bachelor's students complete their thesis research in my lab.</p>
+      <ul class="tag-list" aria-label="Research interests">
+        <li>Multiphase flow</li><li>Turbulent mixing</li><li>Reacting flows</li><li>Population balance</li><li>Moment methods</li><li>Acoustofluidics</li><li>Aerosols</li><li>OpenFOAM</li>
+      </ul>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <h3>At a glance</h3>
+      <dl>
+        <div><dt>Position</dt><dd>Assistant Professor, Mechanical and Aerospace Engineering, CSULB</dd></div>
+        <div><dt>Lab</dt><dd><a href="{{ site.lab.url }}">{{ site.lab.long_name }}</a>, since 2020</dd></div>
+        <div><dt>Ph.D.</dt><dd>Mechanical Engineering, Iowa State University, 2017</dd></div>
+        <div><dt>Office</dt><dd>{{ site.office }}</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt" id="research" aria-labelledby="research-h">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Research</p>
+        <h2 id="research-h">What I work on</h2>
+        <p class="section-head__lead">Current projects, students and news are on the lab website.</p>
+      </div>
+      <a class="link-arrow" href="{{ site.lab.url }}/research/">All projects {% include icon.html name="arrow" size=18 %}</a>
+    </div>
+    <div class="research-grid">
+      {%- for r in site.data.research.directions %}
+      <article class="rcard">
+        <div class="rcard__media{% if r.contain %} rcard__media--contain{% endif %}"><img src="{{ r.image | relative_url }}" alt="{{ r.alt }}" loading="lazy"></div>
+        <div class="rcard__body">
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+          <p class="rcard__foot"><span class="rcard__support">Supported by {{ r.support }}</span><a href="{{ r.url }}">Project details<span class="visually-hidden">: {{ r.title }}</span> {% include icon.html name="arrow" size=16 %}</a></p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="funders">
+      <p class="funders__label">Research supported by</p>
+      <ul>
+        {%- for f in site.data.research.funders %}
+        <li><img src="{{ f.logo | relative_url }}" alt="{{ f.name }}" title="{{ f.name }}" style="height: {{ f.h | default: 40 }}px" loading="lazy"></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="publications" aria-labelledby="pubs-h">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Publications</p>
+        <h2 id="pubs-h">Selected publications</h2>
+      </div>
+      <p class="pub-more">
+        <a class="link-arrow" href="{{ site.lab.url }}/publications/">Full list {% include icon.html name="arrow" size=18 %}</a>
+        {%- if L.google_scholar != "" %}<a class="link-arrow" href="{{ L.google_scholar }}" target="_blank" rel="noopener">Google Scholar {% include icon.html name="external" size=16 %}</a>{% endif %}
+      </p>
+    </div>
+    <ol class="pubs">
+      {%- for p in site.data.work.publications %}
+      <li class="pub">
+        <span class="pub__year">{{ p.year }}</span>
+        <div>
+          <p class="pub__title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+          <p class="pub__meta">{{ p.authors | replace: "E. Madadi-Kandjani", "<strong>E. Madadi-Kandjani</strong>" }}. <em>{{ p.venue }}</em>{% if p.details != "" %}, {{ p.details }}{% endif %}.</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt" id="software" aria-labelledby="sw-h">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Software</p>
+      <h2 id="sw-h">Open-source software</h2>
+      <p class="section-head__lead">Tools I have written or led, free to use.</p>
+    </div>
+    <div class="sw-grid">
+      {%- for s in site.data.work.software %}
+      <article class="swcard">
+        <h3>{% include icon.html name="code" size=20 %} {{ s.name }}</h3>
+        <p>{{ s.text }}</p>
+        <p class="swcard__links">{% for l in s.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}<span class="visually-hidden"> for {{ s.name }}</span></a>{% endfor %}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="path" aria-labelledby="path-h">
+  <div class="container path">
+    <div>
+      <p class="eyebrow">Path</p>
+      <h2 id="path-h">Education and appointments</h2>
+      <ol class="timeline">
+        {%- for t in site.data.path %}
+        <li class="timeline__item{% if t.current %} is-current{% endif %}">
+          <span class="timeline__when">{{ t.when }}</span>
+          <p class="timeline__what">{{ t.what }}</p>
+          <p class="timeline__where">{{ t.where }}</p>
+          {%- if t.note %}<p class="timeline__note">{{ t.note }}</p>{% endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <aside class="path__side">
+      <div class="side-block">
+        <h3>Teaching at CSULB</h3>
+        <ul class="plain-list">
+          {%- for c in site.data.courses %}<li><span class="code">{{ c.code }}</span> {{ c.name }}</li>{% endfor %}
+        </ul>
+        <blockquote class="quote">“When students see a friend at the front of the room, they learn. Every student in my class is a future entrepreneur, business leader, engineer or influencer, and I teach with that future in mind.”</blockquote>
+        <a class="link-arrow" href="{{ site.lab.url }}/teaching/">Teaching at the lab site {% include icon.html name="arrow" size=16 %}</a>
+      </div>
+      <div class="side-block">
+        <h3>Honors</h3>
+        <ul class="plain-list">
+          <li><span class="code">2016</span> Teaching Excellence Award, Iowa State University</li>
+          <li><span class="code">2015</span> Professional Advancement Grant, Iowa State University</li>
+          <li><span class="code">2012</span> Lloyd's Register Foundation Scholarship, City University London</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--dark" id="contact" aria-labelledby="contact-h">
+  <div class="container contact">
+    <div>
+      <p class="eyebrow eyebrow--light">Contact</p>
+      <h2 id="contact-h">Get in touch</h2>
+      <p class="contact__lead">For research collaborations, student research positions and speaking invitations, email is the best way to reach me.</p>
+      <a class="contact__email" href="mailto:{{ site.email }}">{% include icon.html name="mail" size=24 %} {{ site.email }}</a>
+      <p class="contact__students">Students interested in joining the lab: see <a href="{{ site.lab.url }}/join-us/">open positions</a>.</p>
+    </div>
+    <div class="contact__card">
+      <p class="contact__h">{% include icon.html name="pin" size=18 %} Office</p>
+      <address>{{ site.office }}<br>{{ site.address.department }}<br>{{ site.address.university }}<br>{{ site.address.street }}<br>{{ site.address.city }}</address>
+      <p class="contact__h">Profiles</p>
+      <ul class="profiles profiles--light profiles--stack">
+        {%- if L.google_scholar != "" %}<li><a href="{{ L.google_scholar }}" target="_blank" rel="noopener">{% include icon.html name="cap" size=18 %} Google Scholar</a></li>{% endif %}
+        {%- if L.orcid != "" %}<li><a href="{{ L.orcid }}" target="_blank" rel="noopener">{% include icon.html name="id" size=18 %} ORCID</a></li>{% endif %}
+        {%- if L.github != "" %}<li><a href="{{ L.github }}" target="_blank" rel="noopener">{% include icon.html name="github" size=18 %} GitHub</a></li>{% endif %}
+        {%- if L.linkedin != "" %}<li><a href="{{ L.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" size=18 %} LinkedIn</a></li>{% endif %}
+        <li><a href="{{ site.lab.url }}">{% include icon.html name="flask" size=18 %} {{ site.lab.name }}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© {{ site.time | date: "%Y" }} Ehsan Madadi</p>
+    <p><a href="{{ site.lab.url }}">{{ site.lab.long_name }}</a> · {{ site.affiliation }}</p>
+  </div>
+</footer>

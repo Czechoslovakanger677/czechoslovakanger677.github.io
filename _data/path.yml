@@ -1,0 +1,18 @@
+# Career path, newest first.
+- when: "2020 – present"
+  what: "Assistant Professor, Mechanical and Aerospace Engineering"
+  where: "California State University, Long Beach"
+  note: "Founder and director of the MCF2 Lab"
+  current: true
+- when: "2020"
+  what: "Postdoctoral Fellow, Petroleum and Geosystems Engineering"
+  where: "The University of Texas at Austin"
+  note: "Choke management to stabilize well production, with Mukul Sharma"
+- when: "2017 – 2019"
+  what: "Postdoctoral Fellow, Center for Water and the Environment"
+  where: "The University of Texas at Austin"
+  note: "Finite-volume engine for EPA SWMM, later SWMM5+, with Ben R. Hodges"
+- when: "2013 – 2017"
+  what: "Ph.D., Mechanical Engineering; minor in Applied Scientific Computing"
+  where: "Iowa State University"
+  note: "Quadrature-based models for multiphase and turbulent mixing and reacting flows"

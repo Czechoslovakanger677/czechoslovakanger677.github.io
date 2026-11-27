@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# ehsanmadadi.com — site settings
+# Restart `jekyll serve` after editing this file.
+# ---------------------------------------------------------------------------
+
+title: "Ehsan Madadi"
+long_title: "Ehsan Madadi, Ph.D."
+role: "Assistant Professor of Mechanical and Aerospace Engineering"
+affiliation: "California State University, Long Beach"
+description: >-
+  Ehsan Madadi is an Assistant Professor of Mechanical and Aerospace Engineering at
+  California State University, Long Beach, and director of the MCF2 Lab. He develops
+  computational models for particles, mixing and reactions in turbulent multiphase flows.
+# Change to "https://www.ehsanmadadi.com" once the domain points to GitHub Pages.
+url: "https://ehsanma86.github.io"
+baseurl: ""
+locale: en-US
+timezone: America/Los_Angeles
+
+email: "ehsan.madadi@csulb.edu"
+office: "ECS 621"
+address:
+  department: "Department of Mechanical and Aerospace Engineering"
+  university: "California State University, Long Beach"
+  street: "1250 Bellflower Blvd."
+  city: "Long Beach, CA 90840"
+photo: "/images/ehsan.jpg"
+
+lab:
+  name: "MCF2 Lab"
+  long_name: "Multiphase and Complex Fluids Flow Lab"
+  url: "https://mcf2-lab.github.io"
+
+# Profile links. Leave a value empty to hide it.
+links:
+  google_scholar: "https://scholar.google.com/citations?user=LEiNNr8AAAAJ"
+  orcid: "https://orcid.org/0000-0003-3216-3245"
+  github: "https://github.com/ehsanMa86"
+  linkedin: "https://www.linkedin.com/in/ehsan-madadi/"
+  x: ""            # e.g. https://x.com/EhsanMadadi1
+  cv: ""           # e.g. /assets/Madadi_CV.pdf — a "CV" button appears when set
+
+og_image: "/assets/media/research/nsf-cijr-render.jpg"
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache

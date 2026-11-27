@@ -1,0 +1,37 @@
+{%- assign page_title = page.title | default: site.long_title -%}
+{%- assign desc = page.description | default: site.description | strip_html | normalize_whitespace -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}{% if page.url != "/" %} · {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="{{ site.long_title }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ site.og_image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1b33">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/images/favicon-32x32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ehsan Madadi","alternateName":"Ehsan Madadi-Kandjani","honorificSuffix":"Ph.D.","jobTitle":{{ site.role | jsonify }},"email":{{ site.email | prepend: "mailto:" | jsonify }},"image":{{ site.photo | absolute_url | jsonify }},"url":{{ site.url | jsonify }},"worksFor":{"@type":"CollegeOrUniversity","name":{{ site.affiliation | jsonify }}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Iowa State University"}],"sameAs":[{% assign first = true %}{% for l in site.links %}{% if l[0] != "cv" and l[1] != "" %}{% unless first %},{% endunless %}{{ l[1] | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{{ content }}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/flow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>
