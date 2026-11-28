@@ -1,6 +1,6 @@
 # Ehsan Madadi
 
-Source of <https://ehsanma86.github.io>, the personal website of Ehsan Madadi, California State University, Long Beach.
+Source of <https://ehsanmadadi.com>, the personal website of Ehsan Madadi, California State University, Long Beach.
 
 The site is built by GitHub Pages with Jekyll. Pushing to `main` publishes it; there is no separate build step.
 
