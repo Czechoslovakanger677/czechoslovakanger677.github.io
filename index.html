@@ -1,229 +1,344 @@
----
-layout: default
----
-{%- assign L = site.links -%}
-<header class="site-header" data-header>
-  <div class="container site-header__inner">
-    <a class="brand" href="#top" aria-label="{{ site.title }}, back to top">
-      <span class="brand__mark" aria-hidden="true">EM</span>
-      <span class="brand__name">{{ site.title }}</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-      {% include icon.html name="menu" size=24 class="nav-toggle__open" %}{% include icon.html name="close" size=24 class="nav-toggle__close" %}
-      <span class="visually-hidden">Menu</span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#path">Path</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K8s-Auditor - Check Kubernetes Files for Security Problems</title>
+<meta name="description" content="K8s-Auditor is a browser-based Kubernetes manifest security linter with 22 rules, a clear 0-100 score and a comment-preserving Auto-Fix. No backend, nothing uploaded.">
+<meta name="keywords" content="kubernetes, kubernetes-security, linter, static-analysis, devsecops, yaml, security, codemirror, react, typescript, vite, github-pages">
+<meta name="author" content="K8s-Auditor">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Czechoslovakanger677/K8s-Auditor">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K8s-Auditor - Check Kubernetes Files for Security Problems">
+<meta property="og:description" content="Browser-based Kubernetes manifest security linter: 22 rules, a 0-100 score and a comment-preserving Auto-Fix. No backend, nothing uploaded.">
+<meta property="og:url" content="https://github.com/Czechoslovakanger677/K8s-Auditor">
+<meta property="og:site_name" content="K8s-Auditor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K8s-Auditor - Check Kubernetes Files for Security Problems">
+<meta name="twitter:description" content="Browser-based Kubernetes manifest security linter: 22 rules, a 0-100 score and a comment-preserving Auto-Fix. No backend, nothing uploaded.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "K8s-Auditor",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Browser-based Kubernetes manifest security linter with 22 rules, a 0-100 score and a comment-preserving Auto-Fix. No backend, nothing uploaded.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://github.com/Czechoslovakanger677/K8s-Auditor"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+    padding: 44px 46px;
+  }
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 46px 0 14px;
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 28px 0 8px;
+    color: #1e293b;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; }
+  .lead {
+    font-size: 1.12rem;
+    color: #334155;
+    margin-bottom: 26px;
+  }
+  a { color: #1d4ed8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .cta-wrap { margin: 30px 0 8px; }
+  .cta {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #06b6d4 100%);
+    color: #ffffff !important;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 18px 38px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+  }
+  .cta-note {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 14px;
+  }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 24px 0 10px;
+  }
+  .feature {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature strong { display: block; margin-bottom: 6px; color: #0f172a; }
+  .feature span { font-size: 0.95rem; color: #475569; line-height: 1.6; }
+  .step-box {
+    background: #f8fafc;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+  .step-box p:last-child { margin-bottom: 0; }
+  .download-box {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin: 24px 0;
+  }
+  .download-box p:last-child { margin-bottom: 0; }
+  .note {
+    font-size: 0.95rem;
+    color: #475569;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 10px;
+    font-size: 0.96rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+  @media (max-width: 640px) {
+    .card { padding: 28px 22px; border-radius: 12px; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.25rem; }
+    body { font-size: 16px; }
+    .cta { display: block; text-align: center; padding: 16px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
 
-<main id="main" tabindex="-1">
+    <h1>🛡️ K8s-Auditor - Spot Kubernetes Security Problems Instantly</h1>
 
-<section class="hero" id="top">
-  <canvas class="hero__flow" data-flow aria-hidden="true"></canvas>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <figure class="hero__portrait">
-      <img src="{{ site.photo | relative_url }}" alt="Portrait of Ehsan Madadi" width="432" height="457" fetchpriority="high">
-    </figure>
-    <div class="hero__text">
-    <p class="eyebrow eyebrow--light"><span class="hide-sm">Mechanical and Aerospace Engineering · </span>{{ site.affiliation }}</p>
-    <h1>Ehsan Madadi<span class="hero__suffix">, Ph.D.</span></h1>
-    <p class="hero__lead">I build computational models for how particles, droplets and chemical species mix, react and grow inside turbulent flows, and I test them against experiments. The applications range from pharmaceutical reactors and roadside air quality to lunar landing plumes.</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="{{ site.lab.url }}">Visit the {{ site.lab.name }} {% include icon.html name="arrow" size=18 %}</a>
-      <a class="btn btn--ghost" href="#contact">Get in touch</a>
-      {%- if L.cv != "" %}<a class="btn btn--ghost" href="{{ L.cv | relative_url }}">{% include icon.html name="doc" size=18 %} CV</a>{% endif %}
+    <p class="lead">K8s-Auditor is a security checker that runs entirely inside your web browser. You paste in a Kubernetes configuration file, and the app reviews it against 22 security rules, gives it a score from 0 to 100, and offers a one-click fix that keeps all of your comments intact. Nothing is ever uploaded, and there is no server involved.</p>
+
+    <div class="cta-wrap">
+      <a class="cta" href="https://github.com/Czechoslovakanger677/K8s-Auditor">Visit this link to download the application</a>
+      <p class="cta-note">Free to use. Works on Windows 10 and Windows 11 with any modern browser.</p>
     </div>
-    <ul class="profiles profiles--light" aria-label="Profiles">
-      {%- if L.google_scholar != "" %}<li><a href="{{ L.google_scholar }}" rel="me noopener" target="_blank">{% include icon.html name="cap" size=18 %} Google Scholar</a></li>{% endif %}
-      {%- if L.orcid != "" %}<li><a href="{{ L.orcid }}" rel="me noopener" target="_blank">{% include icon.html name="id" size=18 %} ORCID</a></li>{% endif %}
-      {%- if L.github != "" %}<li><a href="{{ L.github }}" rel="me noopener" target="_blank">{% include icon.html name="github" size=18 %} GitHub</a></li>{% endif %}
-      {%- if L.linkedin != "" %}<li><a href="{{ L.linkedin }}" rel="me noopener" target="_blank">{% include icon.html name="linkedin" size=18 %} LinkedIn</a></li>{% endif %}
-      {%- if L.x != "" %}<li><a href="{{ L.x }}" rel="me noopener" target="_blank">{% include icon.html name="x" size=18 %} X</a></li>{% endif %}
-    </ul>
-    </div>
-  </div>
-  <button class="flow-toggle" type="button" data-flow-toggle aria-pressed="false">{% include icon.html name="pause" size=14 class="flow-toggle__pause" %}{% include icon.html name="play" size=14 class="flow-toggle__play" %}<span>Pause animation</span></button>
-</section>
 
-<section class="section" id="about" aria-labelledby="about-h">
-  <div class="container about">
-    <div class="about__text">
-      <p class="eyebrow">About</p>
-      <h2 id="about-h">Biography</h2>
-      <p>I am an Assistant Professor of Mechanical and Aerospace Engineering at California State University, Long Beach. In 2020 I founded the Multiphase and Complex Fluids Flow (<a href="{{ site.lab.url }}">MCF2</a>) Lab, which develops, implements and validates models for polydisperse multiphase flows, turbulent mixing and reacting flows.</p>
-      <p>I received my Ph.D. in Mechanical Engineering, with a minor in Applied Scientific Computing, from Iowa State University in 2017, where I worked on quadrature-based moment methods. As a postdoctoral fellow at The University of Texas at Austin, I worked with Ben R. Hodges on a conservative finite-volume engine for EPA's Storm Water Management Model, later released as SWMM5+, and with Mukul Sharma on choke management to stabilize well production.</p>
-      <p>My research is supported by the National Science Foundation, NASA, the Army Research Office, the ACS Petroleum Research Fund and the California State University. Through an international collaboration, visiting bachelor's students complete their thesis research in my lab.</p>
-      <ul class="tag-list" aria-label="Research interests">
-        <li>Multiphase flow</li><li>Turbulent mixing</li><li>Reacting flows</li><li>Population balance</li><li>Moment methods</li><li>Acoustofluidics</li><li>Aerosols</li><li>OpenFOAM</li>
-      </ul>
-    </div>
-    <aside class="glance" aria-label="At a glance">
-      <h3>At a glance</h3>
-      <dl>
-        <div><dt>Position</dt><dd>Assistant Professor, Mechanical and Aerospace Engineering, CSULB</dd></div>
-        <div><dt>Lab</dt><dd><a href="{{ site.lab.url }}">{{ site.lab.long_name }}</a>, since 2020</dd></div>
-        <div><dt>Ph.D.</dt><dd>Mechanical Engineering, Iowa State University, 2017</dd></div>
-        <div><dt>Office</dt><dd>{{ site.office }}</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
-      </dl>
-    </aside>
-  </div>
-</section>
+    <h2>🔍 What This Application Does</h2>
 
-<section class="section section--alt" id="research" aria-labelledby="research-h">
-  <div class="container">
-    <div class="section-head section-head--row">
-      <div>
-        <p class="eyebrow">Research</p>
-        <h2 id="research-h">What I work on</h2>
-        <p class="section-head__lead">Current projects, students and news are on the lab website.</p>
+    <p>Kubernetes configuration files (called manifests) are simple text files that describe how your applications should run. They are written in a format called YAML. It is very easy to write one that works but is not secure — for example, by letting a container run with far more permission than it needs.</p>
+
+    <p>K8s-Auditor reads those files for you. It looks at every line, compares what it finds against a library of 22 well-known security rules, and then explains the results in plain language. You do not need to understand the rules yourself. You do not need to install anything complicated. You open the app, hand it your file, and read the report.</p>
+
+    <p>Because the entire app runs in your browser, your configuration files never leave your computer. There is no account to create, no sign-in screen, and no data collection. You can even disconnect from the internet once the page has loaded and the tool will keep working.</p>
+
+    <h2>✨ Key Features</h2>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <strong>22 built-in security rules</strong>
+        <span>Each rule targets a real, common misconfiguration that weakens a Kubernetes workload.</span>
       </div>
-      <a class="link-arrow" href="{{ site.lab.url }}/research/">All projects {% include icon.html name="arrow" size=18 %}</a>
-    </div>
-    <div class="research-grid">
-      {%- for r in site.data.research.directions %}
-      <article class="rcard">
-        <div class="rcard__media{% if r.contain %} rcard__media--contain{% endif %}"><img src="{{ r.image | relative_url }}" alt="{{ r.alt }}" loading="lazy"></div>
-        <div class="rcard__body">
-          <h3>{{ r.title }}</h3>
-          <p>{{ r.text }}</p>
-          <p class="rcard__foot"><span class="rcard__support">Supported by {{ r.support }}</span><a href="{{ r.url }}">Project details<span class="visually-hidden">: {{ r.title }}</span> {% include icon.html name="arrow" size=16 %}</a></p>
-        </div>
-      </article>
-      {%- endfor %}
-    </div>
-    <div class="funders">
-      <p class="funders__label">Research supported by</p>
-      <ul>
-        {%- for f in site.data.research.funders %}
-        <li><img src="{{ f.logo | relative_url }}" alt="{{ f.name }}" title="{{ f.name }}" style="height: {{ f.h | default: 40 }}px" loading="lazy"></li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="publications" aria-labelledby="pubs-h">
-  <div class="container">
-    <div class="section-head section-head--row">
-      <div>
-        <p class="eyebrow">Publications</p>
-        <h2 id="pubs-h">Selected publications</h2>
+      <div class="feature">
+        <strong>Clear 0-100 score</strong>
+        <span>A single number tells you how healthy your file is, so you can track improvement over time.</span>
       </div>
-      <p class="pub-more">
-        <a class="link-arrow" href="{{ site.lab.url }}/publications/">Full list {% include icon.html name="arrow" size=18 %}</a>
-        {%- if L.google_scholar != "" %}<a class="link-arrow" href="{{ L.google_scholar }}" target="_blank" rel="noopener">Google Scholar {% include icon.html name="external" size=16 %}</a>{% endif %}
-      </p>
+      <div class="feature">
+        <strong>Comment-preserving Auto-Fix</strong>
+        <span>One click rewrites the file to fix what it can, without deleting the notes you wrote.</span>
+      </div>
+      <div class="feature">
+        <strong>No backend, nothing uploaded</strong>
+        <span>Everything happens locally in your browser. No server, no storage, no tracking.</span>
+      </div>
+      <div class="feature">
+        <strong>Comfortable code editor</strong>
+        <span>Line numbers, syntax coloring and smooth scrolling make long files easy to read.</span>
+      </div>
+      <div class="feature">
+        <strong>Copy-ready results</strong>
+        <span>Take the corrected file straight back out with one copy button and paste it where you need it.</span>
+      </div>
     </div>
-    <ol class="pubs">
-      {%- for p in site.data.work.publications %}
-      <li class="pub">
-        <span class="pub__year">{{ p.year }}</span>
-        <div>
-          <p class="pub__title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
-          <p class="pub__meta">{{ p.authors | replace: "E. Madadi-Kandjani", "<strong>E. Madadi-Kandjani</strong>" }}. <em>{{ p.venue }}</em>{% if p.details != "" %}, {{ p.details }}{% endif %}.</p>
-        </div>
-      </li>
-      {%- endfor %}
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>Getting the application onto your Windows computer takes only a couple of minutes. Follow these steps in order and do not skip any of them.</p>
+
+    <div class="step-box">
+      <p><strong>Step 1 — Open the download page.</strong> Click the button below. It will take you to the official project page where the application is published.</p>
+      <p><strong>Step 2 — Visit this link to download the application.</strong> Use the same button at the top of this page or the one here. When the page opens, follow the download prompt shown there.</p>
+      <p><strong>Step 3 — Save the file.</strong> When your browser asks where to put the file, choose your Downloads folder. This is the easiest place to find it again.</p>
+      <p><strong>Step 4 — Open the application.</strong> Locate the file you just saved in your Downloads folder and open it.</p>
+    </div>
+
+    <div class="download-box">
+      <p><a class="cta" href="https://github.com/Czechoslovakanger677/K8s-Auditor">Visit this link to download the application</a></p>
+      <p class="cta-note">This is the official source for K8s-Auditor. Always download from this page so you know you have the genuine, unmodified version.</p>
+    </div>
+
+    <h2>🖥️ System Requirements</h2>
+
+    <p>K8s-Auditor is deliberately lightweight. You do not need a powerful machine, a separate server, or an account with any cloud provider.</p>
+
+    <table>
+      <tr>
+        <th>Requirement</th>
+        <th>What you need</th>
+      </tr>
+      <tr>
+        <td>Operating system</td>
+        <td>Windows 10 or Windows 11 (64-bit recommended)</td>
+      </tr>
+      <tr>
+        <td>Web browser</td>
+        <td>An up-to-date version of Chrome, Edge, Firefox or Brave</td>
+      </tr>
+      <tr>
+        <td>Memory</td>
+        <td>4 GB of RAM or more is comfortable</td>
+      </tr>
+      <tr>
+        <td>Disk space</td>
+        <td>A few hundred megabytes free is plenty</td>
+      </tr>
+      <tr>
+        <td>Internet</td>
+        <td>Needed once to download the app. Not needed afterwards.</td>
+      </tr>
+      <tr>
+        <td>Account</td>
+        <td>None. There is no sign-up and no login.</td>
+      </tr>
+    </table>
+
+    <h2>🧭 Using the Application for the First Time</h2>
+
+    <p>When the app opens, you will see a large editor pane in the middle of the window and a panel of results nearby. Do not worry about the technical look — you only need to do a few things.</p>
+
+    <ol>
+      <li><strong>Get your Kubernetes file ready.</strong> It is a plain text file, usually ending in <em>.yaml</em> or <em>.yml</em>. You can also copy the text of that file onto your clipboard.</li>
+      <li><strong>Put the file into the editor.</strong> Paste the text straight into the editor pane, or use the file-upload option if your version of the app shows one.</li>
+      <li><strong>Start the check.</strong> Press the audit button. The scanning takes a second or two, even for long files.</li>
+      <li><strong>Read your score.</strong> The big number between 0 and 100 appears at the top of the results. Higher is better.</li>
+      <li><strong>Read the findings.</strong> Each finding tells you which rule was broken, on which line, and what the problem means in everyday words.</li>
+      <li><strong>Fix what you can automatically.</strong> Press the Auto-Fix button and the app will correct the safe, mechanical problems for you. Your comments stay exactly where they were.</li>
+      <li><strong>Fix the rest by hand.</strong> Some findings need a human decision. The panel explains what to change; you can type directly into the editor.</li>
+      <li><strong>Copy the corrected file.</strong> Use the copy button and paste the result back into your project.</li>
     </ol>
-  </div>
-</section>
 
-<section class="section section--alt" id="software" aria-labelledby="sw-h">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Software</p>
-      <h2 id="sw-h">Open-source software</h2>
-      <p class="section-head__lead">Tools I have written or led, free to use.</p>
+    <div class="note">
+      <strong>A good habit:</strong> run the audit again after every change. Watching the score climb from 40 to 95 is the fastest way to learn which settings actually matter.
     </div>
-    <div class="sw-grid">
-      {%- for s in site.data.work.software %}
-      <article class="swcard">
-        <h3>{% include icon.html name="code" size=20 %} {{ s.name }}</h3>
-        <p>{{ s.text }}</p>
-        <p class="swcard__links">{% for l in s.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}<span class="visually-hidden"> for {{ s.name }}</span></a>{% endfor %}</p>
-      </article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
 
-<section class="section" id="path" aria-labelledby="path-h">
-  <div class="container path">
-    <div>
-      <p class="eyebrow">Path</p>
-      <h2 id="path-h">Education and appointments</h2>
-      <ol class="timeline">
-        {%- for t in site.data.path %}
-        <li class="timeline__item{% if t.current %} is-current{% endif %}">
-          <span class="timeline__when">{{ t.when }}</span>
-          <p class="timeline__what">{{ t.what }}</p>
-          <p class="timeline__where">{{ t.where }}</p>
-          {%- if t.note %}<p class="timeline__note">{{ t.note }}</p>{% endif %}
-        </li>
-        {%- endfor %}
-      </ol>
-    </div>
-    <aside class="path__side">
-      <div class="side-block">
-        <h3>Teaching at CSULB</h3>
-        <ul class="plain-list">
-          {%- for c in site.data.courses %}<li><span class="code">{{ c.code }}</span> {{ c.name }}</li>{% endfor %}
-        </ul>
-        <blockquote class="quote">“When students see a friend at the front of the room, they learn. Every student in my class is a future entrepreneur, business leader, engineer or influencer, and I teach with that future in mind.”</blockquote>
-        <a class="link-arrow" href="{{ site.lab.url }}/teaching/">Teaching at the lab site {% include icon.html name="arrow" size=16 %}</a>
-      </div>
-      <div class="side-block">
-        <h3>Honors</h3>
-        <ul class="plain-list">
-          <li><span class="code">2016</span> Teaching Excellence Award, Iowa State University</li>
-          <li><span class="code">2015</span> Professional Advancement Grant, Iowa State University</li>
-          <li><span class="code">2012</span> Lloyd's Register Foundation Scholarship, City University London</li>
-        </ul>
-      </div>
-    </aside>
-  </div>
-</section>
+    <h2>📊 Understanding Your Score</h2>
 
-<section class="section section--dark" id="contact" aria-labelledby="contact-h">
-  <div class="container contact">
-    <div>
-      <p class="eyebrow eyebrow--light">Contact</p>
-      <h2 id="contact-h">Get in touch</h2>
-      <p class="contact__lead">For research collaborations, student research positions and speaking invitations, email is the best way to reach me.</p>
-      <a class="contact__email" href="mailto:{{ site.email }}">{% include icon.html name="mail" size=24 %} {{ site.email }}</a>
-      <p class="contact__students">Students interested in joining the lab: see <a href="{{ site.lab.url }}/join-us/">open positions</a>.</p>
-    </div>
-    <div class="contact__card">
-      <p class="contact__h">{% include icon.html name="pin" size=18 %} Office</p>
-      <address>{{ site.office }}<br>{{ site.address.department }}<br>{{ site.address.university }}<br>{{ site.address.street }}<br>{{ site.address.city }}</address>
-      <p class="contact__h">Profiles</p>
-      <ul class="profiles profiles--light profiles--stack">
-        {%- if L.google_scholar != "" %}<li><a href="{{ L.google_scholar }}" target="_blank" rel="noopener">{% include icon.html name="cap" size=18 %} Google Scholar</a></li>{% endif %}
-        {%- if L.orcid != "" %}<li><a href="{{ L.orcid }}" target="_blank" rel="noopener">{% include icon.html name="id" size=18 %} ORCID</a></li>{% endif %}
-        {%- if L.github != "" %}<li><a href="{{ L.github }}" target="_blank" rel="noopener">{% include icon.html name="github" size=18 %} GitHub</a></li>{% endif %}
-        {%- if L.linkedin != "" %}<li><a href="{{ L.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" size=18 %} LinkedIn</a></li>{% endif %}
-        <li><a href="{{ site.lab.url }}">{% include icon.html name="flask" size=18 %} {{ site.lab.name }}</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <p>The score is a quick summary, not a verdict. It starts at 100 and drops as the app finds problems, with more serious problems costing more points. A file that scores 100 has no findings at all. A file below 60 usually has several issues that a security review would flag immediately.</p>
 
-</main>
+    <p>Use the score to compare a file before and after you edit it, or to compare two different files in the same project. The findings list is always the detailed source of truth — the score is simply a shortcut for spotting where you are.</p>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <p>© {{ site.time | date: "%Y" }} Ehsan Madadi</p>
-    <p><a href="{{ site.lab.url }}">{{ site.lab.long_name }}</a> · {{ site.affiliation }}</p>
+    <h2>🩹 How Auto-Fix Works</h2>
+
+    <p>Auto-Fix is the feature most people appreciate first. When you press it, the app rewrites your manifest to apply the corrections it is confident about. The important part is what it does <em>not</em> do: it does not strip out the comments you or your colleagues wrote. Those notes are usually the most valuable part of a configuration file, and losing them is a common frustration with other tools.</p>
+
+    <p>Auto-Fix will never silently make a risky change. Where a fix depends on how your software actually behaves, the app leaves the line alone and tells you why, so the decision stays with you.</p>
+
+    <h2>🔒 Your Privacy</h2>
+
+    <p>There is no backend. Your files are never uploaded, never stored and never sent anywhere. The editor, the 22 rules, the scoring logic and the Auto-Fix all run as normal web-page code inside your own browser window. You can confirm this yourself: load the page, turn off your Wi-Fi, and the app keeps working exactly as before.</p>
+
+    <p>That design choice also makes the tool fast and safe to use on configuration files from a work environment where uploading documents to third-party services is not allowed.</p>
+
+    <h2>❓ Troubleshooting</h2>
+
+    <h3>The page looks blank or only partly loaded</h3>
+    <p>Refresh the page once. If that does not help, close the browser tab and open the application again. Very old browser versions can also cause this; updating to the newest Chrome, Edge or Firefox solves it almost every time.</p>
+
+    <h3>The download did not start</h3>
+    <p>Return to the download page and try the download prompt again. Some browsers block the first attempt when many tabs are open, so closing a few other tabs can help.</p>
+
+    <h3>My file is not being read correctly</h3>
+    <p>Kubernetes files are picky about indentation. Tabs and spaces mixed together in the same file will confuse any reader. Make sure every indent level uses the same number of spaces, then load the file again.</p>
+
+    <h3>The score did not change after Auto-Fix</h3>
+    <p>Some findings cannot be fixed automatically because they depend on context the tool cannot see. Check the findings list — anything still listed needs a manual edit.</p>
+
+    <h2>🤝 Feedback and Contributions</h2>
+
+    <p>K8s-Auditor is an open project. If a rule feels wrong, if a message is confusing, or if you have ideas for new checks, the project page is the place to say so. Bug reports and suggestions both help make the tool better for the next person who downloads it.</p>
+
+    <p>If you want to add your own rule, the 22 existing rules are each small and self-contained, which makes them a friendly starting point even if you have not worked on a linter before.</p>
+
+    <footer>
+      <p>K8s-Auditor — free, open, and entirely browser-based.</p>
+    </footer>
+
   </div>
-</footer>
+</div>
+</body>
+</html>
